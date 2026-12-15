@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Certification Exam Prep</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>☸ Kubernetes Exam Prep</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-section="study">Study Materials</a></li>
+                    <li><a href="#" class="nav-link" data-section="questions">Practice Questions</a></li>
+                    <li><a href="#" class="nav-link" data-section="flashcards">Flashcards</a></li>
+                    <li><a href="#" class="nav-link" data-section="quizzes">Quizzes</a></li>
+                    <li><a href="#" class="nav-link" data-section="resources">Resources</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-container">
+                    <h2>Exam Preparation Dashboard</h2>
+                    <p class="subtitle">Master Kubernetes Certification Exams (CKA, CKAD)</p>
+                    
+                    <div class="progress-cards">
+                        <div class="card">
+                            <h3>Your Progress</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="totalProgress"></div>
+                            </div>
+                            <p id="progressText">0% Complete</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Questions Answered</h3>
+                            <p class="big-number" id="questionsAnswered">0</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Accuracy</h3>
+                            <p class="big-number" id="accuracy">0%</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Study Streak</h3>
+                            <p class="big-number" id="streak">0 days</p>
+                        </div>
+                    </div>
+
+                    <div class="exam-domains">
+                        <h3>Exam Domains</h3>
+                        <div class="domain-cards" id="domainCards"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Materials Section -->
+            <section id="study" class="section">
+                <div class="study-container">
+                    <h2>Study Materials</h2>
+                    <p class="subtitle">Learn Kubernetes concepts organized by exam domains</p>
+                    
+                    <div class="domain-selector">
+                        <button class="domain-btn" data-domain="cluster-architecture">
+                            Cluster Architecture
+                        </button>
+                        <button class="domain-btn" data-domain="services-networking">
+                            Services & Networking
+                        </button>
+                        <button class="domain-btn" data-domain="workloads-scheduling">
+                            Workloads & Scheduling
+                        </button>
+                        <button class="domain-btn" data-domain="storage">
+                            Storage
+                        </button>
+                        <button class="domain-btn" data-domain="troubleshooting">
+                            Troubleshooting
+                        </button>
+                    </div>
+
+                    <div class="topics-container" id="topicsContainer"></div>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section id="questions" class="section">
+                <div class="questions-container">
+                    <h2>Practice Questions</h2>
+                    <p class="subtitle">Test your knowledge with exam-style questions</p>
+
+                    <div class="filter-controls">
+                        <label>Filter by Domain:</label>
+                        <select id="questionFilter">
+                            <option value="">All Domains</option>
+                            <option value="cluster-architecture">Cluster Architecture</option>
+                            <option value="services-networking">Services & Networking</option>
+                            <option value="workloads-scheduling">Workloads & Scheduling</option>
+                            <option value="storage">Storage</option>
+                            <option value="troubleshooting">Troubleshooting</option>
+                        </select>
+
+                        <label>Filter by Difficulty:</label>
+                        <select id="difficultyFilter">
+                            <option value="">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="questions-list" id="questionsList"></div>
+                </div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section id="flashcards" class="section">
+                <div class="flashcards-container">
+                    <h2>Flashcards</h2>
+                    <p class="subtitle">Quick learning with interactive flashcards</p>
+
+                    <div class="flashcard-controls">
+                        <button id="shuffleBtn" class="btn">Shuffle</button>
+                        <button id="resetBtn" class="btn">Reset</button>
+                    </div>
+
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <p id="cardFront">Click to start</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p id="cardBack">Answer will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-nav">
+                        <button id="prevBtn" class="btn">← Previous</button>
+                        <span id="cardCounter">1 / 10</span>
+                        <button id="nextBtn" class="btn">Next →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quizzes Section -->
+            <section id="quizzes" class="section">
+                <div class="quizzes-container">
+                    <h2>Timed Quizzes</h2>
+                    <p class="subtitle">Challenge yourself with timed quizzes</p>
+
+                    <div class="quiz-selection">
+                        <div class="quiz-card">
+                            <h3>Quick Quiz</h3>
+                            <p>5 Random Questions</p>
+                            <p class="time">⏱ 10 minutes</p>
+                            <button class="btn btn-primary" onclick="startQuiz('quick', 5, 600)">Start</button>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Standard Quiz</h3>
+                            <p>10 Random Questions</p>
+                            <p class="time">⏱ 20 minutes</p>
+                            <button class="btn btn-primary" onclick="startQuiz('standard', 10, 1200)">Start</button>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Full Exam</h3>
+                            <p>All Available Questions</p>
+                            <p class="time">⏱ Untimed</p>
+                            <button class="btn btn-primary" onclick="startQuiz('full', -1, 0)">Start</button>
+                        </div>
+                    </div>
+
+                    <div id="quizContainer" class="quiz-active" style="display: none;">
+                        <div class="quiz-header">
+                            <h3 id="quizTitle">Quiz</h3>
+                            <div id="quizTimer" class="timer"></div>
+                            <button class="btn btn-danger" onclick="exitQuiz()">Exit Quiz</button>
+                        </div>
+                        <div class="quiz-content" id="quizContent"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources" class="section">
+                <div class="resources-container">
+                    <h2>Learning Resources</h2>
+                    <p class="subtitle">Curated links to study materials and documentation</p>
+
+                    <div class="resources-list" id="resourcesList"></div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <div id="notesPanel" class="notes-panel">
+                <div class="notes-header">
+                    <h3>📝 My Notes</h3>
+                    <button class="btn-close" onclick="toggleNotes()">×</button>
+                </div>
+                <textarea id="notesArea" placeholder="Take notes here..."></textarea>
+                <button class="btn" onclick="saveNotes()">Save Notes</button>
+            </div>
+            <button class="notes-toggle" onclick="toggleNotes()">📝</button>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

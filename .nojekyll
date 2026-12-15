@@ -1,0 +1,10 @@
+# Kubernetes Exam Prep - GitHub Pages Configuration
+# This file helps ensure proper deployment to GitHub Pages
+
+# GitHub Pages will serve index.html automatically
+# No build process needed!
+
+# Configuration notes:
+# - This is a static site, no backend required
+# - Works on GitHub Pages free tier
+# - Deploy by pushing to main/master branch with GitHub Pages enabled

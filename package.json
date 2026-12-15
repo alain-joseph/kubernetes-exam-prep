@@ -1,0 +1,16 @@
+{
+  "name": "kubernetes-exam-prep",
+  "version": "1.0.0",
+  "description": "Website to prepare for Kubernetes certification exams (CKA, CKAD)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node build.js",
+    "deploy": "npm run build"
+  },
+  "keywords": ["kubernetes", "cka", "ckad", "exam", "preparation"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
