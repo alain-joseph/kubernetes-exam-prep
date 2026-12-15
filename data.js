@@ -1761,6 +1761,286 @@ kubectl describe svc BACKEND_SERVICE</code></pre>
       ],
       correctAnswer: 1,
       explanation: "CrashLoopBackOff means the container is crashing and Kubernetes is restarting it with increasing backoff delays."
+    },
+    {
+      id: "q11",
+      domain: "cluster-architecture",
+      difficulty: "hard",
+      question: "You need to give a user 'alice' permission to list pods only in the 'production' namespace. What RBAC resources do you need to create?",
+      options: [
+        "ClusterRole and ClusterRoleBinding",
+        "Role in production namespace and RoleBinding",
+        "Secret and RoleBinding",
+        "ServiceAccount and ClusterRole"
+      ],
+      correctAnswer: 1,
+      explanation: "For namespace-specific permissions, you need a Role (not ClusterRole) in the 'production' namespace and a RoleBinding to grant it to alice."
+    },
+    {
+      id: "q12",
+      domain: "cluster-architecture",
+      difficulty: "hard",
+      question: "What is the minimum number of control plane nodes required for a highly-available Kubernetes cluster?",
+      options: [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      correctAnswer: 2,
+      explanation: "HA clusters require an odd number of control planes for etcd quorum. Minimum is 3 for true HA (1 failure tolerance)."
+    },
+    {
+      id: "q13",
+      domain: "services-networking",
+      difficulty: "hard",
+      question: "A pod is unable to reach a service. The service has no endpoints. What is the most likely cause?",
+      options: [
+        "Network policy is blocking traffic",
+        "The service selector doesn't match any running pods",
+        "The pod doesn't have DNS configured",
+        "The service port is incorrect"
+      ],
+      correctAnswer: 1,
+      explanation: "If a service has no endpoints, it means the selector labels don't match any running pods. Check pod labels and service selector."
+    },
+    {
+      id: "q14",
+      domain: "services-networking",
+      difficulty: "medium",
+      question: "What is the DNS name for a service 'web' in the 'production' namespace?",
+      options: [
+        "web",
+        "web.production",
+        "web.production.svc.cluster.local",
+        "web.svc.cluster.local"
+      ],
+      correctAnswer: 2,
+      explanation: "The full FQDN for a service is SERVICE_NAME.NAMESPACE.svc.cluster.local"
+    },
+    {
+      id: "q15",
+      domain: "workloads-scheduling",
+      difficulty: "medium",
+      question: "A Deployment has 3 replicas but only 2 pods are running. What command would show you why?",
+      options: [
+        "kubectl get pods",
+        "kubectl describe deployment NAME",
+        "kubectl logs deployment NAME",
+        "kubectl rollout history deployment NAME"
+      ],
+      correctAnswer: 1,
+      explanation: "kubectl describe deployment will show the ReplicaSet status and events explaining why the third pod isn't running."
+    },
+    {
+      id: "q16",
+      domain: "workloads-scheduling",
+      difficulty: "medium",
+      question: "What is the purpose of liveness probe in Kubernetes?",
+      options: [
+        "To verify the container can receive traffic",
+        "To restart the container if it becomes unresponsive",
+        "To schedule the pod on the right node",
+        "To allocate resources to the container"
+      ],
+      correctAnswer: 1,
+      explanation: "Liveness probe checks if the application is still running. If it fails, the container is restarted."
+    },
+    {
+      id: "q17",
+      domain: "workloads-scheduling",
+      difficulty: "hard",
+      question: "An HPA is not scaling your deployment even though CPU usage is at 80%. What is required for HPA to work?",
+      options: [
+        "High CPU threshold (at least 90%)",
+        "Resource requests must be defined on the pod",
+        "More than 3 replicas",
+        "StatefulSet instead of Deployment"
+      ],
+      correctAnswer: 1,
+      explanation: "HPA requires resource requests to be defined. It calculates percentage as actual_usage/request. Without requests, HPA can't function."
+    },
+    {
+      id: "q18",
+      domain: "storage",
+      difficulty: "easy",
+      question: "What volume type is deleted when the pod terminates?",
+      options: [
+        "hostPath",
+        "emptyDir",
+        "PersistentVolume",
+        "ConfigMap"
+      ],
+      correctAnswer: 1,
+      explanation: "emptyDir volumes are created when a pod is assigned to a node and deleted when the pod terminates."
+    },
+    {
+      id: "q19",
+      domain: "storage",
+      difficulty: "medium",
+      question: "What does the 'Retain' reclaim policy do?",
+      options: [
+        "Automatically deletes the PV when PVC is deleted",
+        "Recycles the data for reuse",
+        "Keeps the PV for manual cleanup after PVC deletion",
+        "Prevents the PVC from being deleted"
+      ],
+      correctAnswer: 2,
+      explanation: "Retain policy keeps the PV in 'Released' state after PVC deletion. The data remains and admin must manually clean it up."
+    },
+    {
+      id: "q20",
+      domain: "storage",
+      difficulty: "hard",
+      question: "You have a PVC bound to a PV with Delete reclaim policy. What happens when you delete the PVC?",
+      options: [
+        "PVC is deleted, PV remains",
+        "PVC is deleted and PV is also deleted",
+        "PVC is deleted, PV is retained",
+        "Nothing happens automatically"
+      ],
+      correctAnswer: 1,
+      explanation: "Delete reclaim policy automatically removes the PV when the PVC is deleted. The storage is released back to the backend."
+    },
+    {
+      id: "q21",
+      domain: "troubleshooting",
+      difficulty: "hard",
+      question: "A node is in 'NotReady' state. You SSHed into the node and found the kubelet service is stopped. What command restarts it?",
+      options: [
+        "kubelet restart",
+        "systemctl restart kubelet",
+        "kubectl restart node NODE_NAME",
+        "kubeadm restart kubelet"
+      ],
+      correctAnswer: 1,
+      explanation: "kubelet is a systemd service. Use 'systemctl restart kubelet' to restart it on the node."
+    },
+    {
+      id: "q22",
+      domain: "troubleshooting",
+      difficulty: "medium",
+      question: "How do you view logs from the previous container that crashed?",
+      options: [
+        "kubectl logs POD_NAME",
+        "kubectl logs POD_NAME --previous",
+        "kubectl logs POD_NAME --restart",
+        "kubectl debug POD_NAME"
+      ],
+      correctAnswer: 1,
+      explanation: "Use 'kubectl logs POD_NAME --previous' to view logs from the previous container instance after a crash."
+    },
+    {
+      id: "q23",
+      domain: "troubleshooting",
+      difficulty: "hard",
+      question: "The API server is consuming excessive memory. What should you check first?",
+      options: [
+        "Network bandwidth",
+        "Number of custom resources and CRDs",
+        "kubelet logs",
+        "Node CPU"
+      ],
+      correctAnswer: 1,
+      explanation: "High API server memory often indicates too many custom resources or frequent API calls. Check ETCD and CRD sizes first."
+    },
+    {
+      id: "q24",
+      domain: "cluster-architecture",
+      difficulty: "easy",
+      question: "Which CNI plugin is used for creating overlay networks in Kubernetes?",
+      options: [
+        "kubelet",
+        "etcd",
+        "Flannel or Weave (or other CNI implementations)",
+        "API server"
+      ],
+      correctAnswer: 2,
+      explanation: "CNI plugins like Flannel, Weave, and Calico handle pod networking and IP allocation. They're installed separately from core components."
+    },
+    {
+      id: "q25",
+      domain: "services-networking",
+      difficulty: "hard",
+      question: "You've created a NetworkPolicy denying all ingress traffic to a namespace. How do pods access external APIs?",
+      options: [
+        "They can't, NetworkPolicy blocks everything",
+        "NetworkPolicy blocks ingress but not egress",
+        "You need a separate EgressPolicy",
+        "Network policies don't affect external traffic"
+      ],
+      correctAnswer: 1,
+      explanation: "NetworkPolicy with policyTypes: [Ingress] only blocks incoming traffic. Egress is allowed unless you explicitly add egress rules."
+    },
+    {
+      id: "q26",
+      domain: "workloads-scheduling",
+      difficulty: "hard",
+      question: "A Secret contains database credentials. How should you mount it in a pod?",
+      options: [
+        "As an environment variable",
+        "As a volume mount",
+        "Either as env var or volume mount",
+        "Secrets cannot be mounted"
+      ],
+      correctAnswer: 2,
+      explanation: "Secrets can be mounted as volumes (readable as files) or injected as environment variables. Use volume mounts for better security."
+    },
+    {
+      id: "q27",
+      domain: "storage",
+      difficulty: "medium",
+      question: "What access mode allows multiple nodes to read and write to the same volume?",
+      options: [
+        "ReadWriteOnce",
+        "ReadOnlyMany",
+        "ReadWriteMany",
+        "ReadExclusive"
+      ],
+      correctAnswer: 2,
+      explanation: "ReadWriteMany (RWX) allows multiple nodes to read and write simultaneously. Only supported by network storage like NFS."
+    },
+    {
+      id: "q28",
+      domain: "troubleshooting",
+      difficulty: "hard",
+      question: "kubectl top pods shows no metrics even though pods are running. What's missing?",
+      options: [
+        "Prometheus",
+        "kubelet metrics",
+        "Metrics Server",
+        "API server"
+      ],
+      correctAnswer: 2,
+      explanation: "kubectl top requires Metrics Server to be installed. It collects metrics from kubelets and provides the metrics API."
+    },
+    {
+      id: "q29",
+      domain: "workloads-scheduling",
+      difficulty: "medium",
+      question: "What does maxSurge parameter in rolling update control?",
+      options: [
+        "Maximum pods below desired replicas during update",
+        "Maximum pods above desired replicas during update",
+        "Maximum percentage of pods to update",
+        "Maximum time for rolling update"
+      ],
+      correctAnswer: 1,
+      explanation: "maxSurge defines how many pods can exceed the desired replica count during a rolling update. Allows faster updates."
+    },
+    {
+      id: "q30",
+      domain: "cluster-architecture",
+      difficulty: "hard",
+      question: "You're setting up an HA cluster with 3 control planes and external etcd. How many total machines do you need?",
+      options: [
+        "3 (all combined)",
+        "6 (3 control + 3 etcd)",
+        "At least 5 (3 control + 2 etcd minimum)",
+        "7 (3 control + 3 etcd + 1 load balancer)"
+      ],
+      correctAnswer: 2,
+      explanation: "3 control planes + minimum 3 separate etcd nodes for quorum = at least 6. But 5 is acceptable (control plane etcd support). Load balancer is usually a service, not a node."
     }
   ],
 
@@ -1814,6 +2094,131 @@ kubectl describe svc BACKEND_SERVICE</code></pre>
       id: "fc10",
       front: "What is a PersistentVolume (PV)?",
       back: "A piece of storage in the cluster that has been provisioned by an administrator, independent of pods."
+    },
+    {
+      id: "fc11",
+      front: "What command creates an RBAC Role?",
+      back: "kubectl create role ROLE_NAME --verb=get,list,watch --resource=pods"
+    },
+    {
+      id: "fc12",
+      front: "What is kubeadm init?",
+      back: "Command to initialize a Kubernetes control plane node. Generates certs, starts core components, and prints join command."
+    },
+    {
+      id: "fc13",
+      front: "What is high availability in Kubernetes?",
+      back: "Multiple control plane nodes (3 or 5) with load balancer, allowing cluster to continue operating if one control plane fails."
+    },
+    {
+      id: "fc14",
+      front: "What is a CNI plugin?",
+      back: "Container Network Interface plugin that handles pod networking, IP allocation, and pod-to-pod communication."
+    },
+    {
+      id: "fc15",
+      front: "Difference between ClusterIP and NodePort?",
+      back: "ClusterIP: Internal only. NodePort: Exposed on each node's IP at port 30000-32767, allowing external access."
+    },
+    {
+      id: "fc16",
+      front: "What is a NetworkPolicy?",
+      back: "API object that restricts network traffic between pods and namespaces using selectors and rules."
+    },
+    {
+      id: "fc17",
+      front: "What is rolling update?",
+      back: "Default Deployment strategy that gradually replaces old pods with new ones while maintaining service availability."
+    },
+    {
+      id: "fc18",
+      front: "kubectl rollout undo does what?",
+      back: "Reverts a Deployment to its previous version by rolling back the ReplicaSet."
+    },
+    {
+      id: "fc19",
+      front: "What is ConfigMap?",
+      back: "Kubernetes object for storing non-sensitive configuration data as key-value pairs, up to 1MB."
+    },
+    {
+      id: "fc20",
+      front: "What is a Secret?",
+      back: "Kubernetes object for storing sensitive data like passwords and tokens, base64 encoded, up to 1MB."
+    },
+    {
+      id: "fc21",
+      front: "What is HPA?",
+      back: "Horizontal Pod Autoscaler - automatically scales pod replicas based on CPU, memory, or custom metrics."
+    },
+    {
+      id: "fc22",
+      front: "HPA requires what on pods?",
+      back: "Resource requests (cpu/memory) must be defined. HPA uses these to calculate utilization percentage."
+    },
+    {
+      id: "fc23",
+      front: "What is emptyDir volume?",
+      back: "Temporary directory created when pod is assigned to node, deleted when pod terminates. Useful for temporary data."
+    },
+    {
+      id: "fc24",
+      front: "PVC and PV relationship?",
+      back: "PVC is a user's request for storage. PV is actual storage provisioned in cluster. PVC binds to matching PV."
+    },
+    {
+      id: "fc25",
+      front: "What reclaim policies exist?",
+      back: "Delete (removes PV when PVC deleted), Retain (keeps PV for manual cleanup), Recycle (deprecated, scrubs data)."
+    },
+    {
+      id: "fc26",
+      front: "What is StorageClass?",
+      back: "Enables dynamic provisioning of PVs. Specifies provisioner, parameters, and reclaim policy."
+    },
+    {
+      id: "fc27",
+      front: "kubectl get nodes shows what?",
+      back: "Lists all nodes with their status (Ready/NotReady), roles, age, version, and addresses."
+    },
+    {
+      id: "fc28",
+      front: "What causes NotReady node status?",
+      back: "Usually: kubelet service stopped, container runtime issue, disk/memory pressure, network problems, or node cordoned."
+    },
+    {
+      id: "fc29",
+      front: "kubectl logs POD_NAME --previous",
+      back: "Shows logs from the previous container instance after a crash or restart."
+    },
+    {
+      id: "fc30",
+      front: "What is CrashLoopBackOff?",
+      back: "Container status indicating the pod keeps crashing. Kubelet restarts it with exponential backoff delays."
+    },
+    {
+      id: "fc31",
+      front: "kubectl top pods requires?",
+      back: "Metrics Server must be installed in kube-system namespace to provide metrics API."
+    },
+    {
+      id: "fc32",
+      front: "What is liveness probe?",
+      back: "Health check that determines if container is running. Failure causes container to be restarted."
+    },
+    {
+      id: "fc33",
+      front: "What is readiness probe?",
+      back: "Health check that determines if pod is ready to receive traffic. Failure removes pod from service endpoints."
+    },
+    {
+      id: "fc34",
+      front: "Resource request vs limit?",
+      back: "Request: guaranteed resources. Limit: maximum resources allowed. Pod evicted if memory exceeds limit."
+    },
+    {
+      id: "fc35",
+      front: "What is QoS class Guaranteed?",
+      back: "Pod where requests == limits for CPU/memory. Highest priority, only evicted if system-critical pods need resources."
     }
   ],
 
